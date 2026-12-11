@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>补剂研究所 · 22大补剂防坑 &amp; 饭桌平替图鉴</title>
   <style>
     /* =========================================================================
@@ -152,79 +152,10 @@
     .btn-3d-red:active { box-shadow: 0 1px 0 var(--red-dark); }
 
     /* =========================================================================
-       顶部吸顶省钱横幅
-       ========================================================================= */
-    .sticky-bar-wrap {
-      position: sticky;
-      top: 8px;
-      z-index: 40;
-      margin-bottom: 14px;
-    }
-
-    .savings-banner {
-      background: linear-gradient(135deg, #059669 0%, #10B981 55%, #0D9488 100%);
-      color: #FFFFFF;
-      border: 2px solid #047857;
-      border-radius: 20px;
-      padding: 11px 14px;
-      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .savings-banner.pop {
-      animation: popPulse 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .savings-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .savings-main {
-      font-size: 17px;
-      font-weight: 900;
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .savings-num {
-      font-size: 24px;
-      font-weight: 900;
-      color: #FEF08A;
-    }
-
-    .savings-fun {
-      font-size: 13px;
-      font-weight: 800;
-      color: #ECFDF5;
-    }
-
-    .btn-copy-top {
-      background: #FFFFFF;
-      color: #065F46;
-      border: 2px solid #A7F3D0;
-      box-shadow: 0 4px 0 #047857;
-      padding: 0 14px;
-      font-size: 13.5px;
-      border-radius: 14px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .btn-copy-top:active { box-shadow: 0 1px 0 #047857; }
-
-    /* =========================================================================
        顶部品牌头
        ========================================================================= */
     .top-header {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .brand-title {
@@ -248,11 +179,81 @@
     }
 
     .brand-sub {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--ink-sub);
-      margin-top: 4px;
+      margin-top: 3px;
     }
+
+    /* =========================================================================
+       省钱结果横幅（随页面自然滚动，移动端不再吸顶遮挡视线）
+       ========================================================================= */
+    .savings-bar-wrap {
+      margin-top: 12px;
+    }
+
+    .savings-banner {
+      background: linear-gradient(135deg, #059669 0%, #10B981 55%, #0D9488 100%);
+      color: #FFFFFF;
+      border: 2px solid #047857;
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 5px 16px rgba(5, 150, 105, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .savings-banner.pop {
+      animation: popPulse 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .savings-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .savings-main {
+      font-size: 15.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: wrap;
+      line-height: 1.2;
+    }
+
+    .savings-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: #FEF08A;
+    }
+
+    .savings-fun {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ECFDF5;
+      line-height: 1.35;
+    }
+
+    .btn-copy-top {
+      background: #FFFFFF;
+      color: #065F46;
+      border: 2px solid #A7F3D0;
+      box-shadow: 0 3px 0 #047857;
+      min-height: 38px;
+      padding: 0 11px;
+      font-size: 13px;
+      border-radius: 13px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-copy-top:active { box-shadow: 0 1px 0 #047857; }
 
     /* =========================================================================
        10秒生活体检区（8个立体开关：手机2×4 / 桌面4×2）
@@ -261,9 +262,9 @@
       background: var(--bg-card);
       border: 2px solid var(--border-light);
       border-radius: var(--radius-xl);
-      padding: 14px;
+      padding: 13px;
       box-shadow: 0 4px 0 #E2E8F0;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .checkup-head {
@@ -271,31 +272,34 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 10px;
+      flex-wrap: nowrap;
     }
 
     .checkup-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 900;
       color: var(--ink-main);
+      min-width: 0;
     }
 
     .checkup-title span {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--green-dark);
     }
 
     .btn-reset-checkup {
-      min-height: 40px;
-      padding: 0 12px;
-      border-radius: 12px;
-      border: 2px solid var(--border-light);
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-light);
       background: var(--bg-soft);
       color: var(--ink-sub);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.15s ease;
     }
     .btn-reset-checkup:active {
@@ -305,16 +309,16 @@
     .habit-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
     }
 
     .habit-tile {
       width: 100%;
-      min-height: 54px;
-      padding: 9px 10px;
+      min-height: 48px;
+      padding: 8px 9px;
       justify-content: space-between;
       text-align: left;
-      border-radius: 16px;
+      border-radius: 15px;
     }
 
     .habit-tile-left {
@@ -424,12 +428,27 @@
       display: inline-flex;
     }
 
+    .scroll-row-wrap {
+      position: relative;
+    }
+
+    .scroll-row-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 4px;
+      width: 28px;
+      background: linear-gradient(to left, var(--bg-paper) 15%, rgba(250, 248, 244, 0) 100%);
+      pointer-events: none;
+    }
+
     .scroll-row {
       display: flex;
       align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding: 2px 2px 6px;
+      padding: 2px 24px 6px 2px;
       scrollbar-width: none;
     }
     .scroll-row::-webkit-scrollbar { display: none; }
@@ -475,6 +494,16 @@
       background: var(--red-soft);
       border-color: var(--red);
       color: var(--red-dark);
+    }
+    .diff-chip.chip-needed {
+      border-color: var(--purple-border);
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+    }
+    .diff-chip.chip-needed.active-needed {
+      background: var(--purple);
+      border-color: var(--purple-dark);
+      color: #FFFFFF;
     }
 
     /* 助眠5兄弟速查卡（切换到助眠减压时展开） */
@@ -642,11 +671,65 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 4px;
       padding-top: 7px;
       border-top: 1.5px dashed #E2E8F0;
       font-size: 12px;
       font-weight: 900;
       color: var(--green-dark);
+      white-space: nowrap;
+    }
+
+    .card-foot-lab {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* 桌面端尾行均衡：通用防坑3铁律卡片 */
+    .guide-fill-card {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 55%, #ECFDF5 100%);
+      border: 2px dashed var(--border-shadow);
+      border-radius: 20px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .guide-fill-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink-main);
+    }
+
+    .guide-fill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .guide-fill-list li {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      line-height: 1.45;
+    }
+
+    .guide-fill-list strong {
+      color: var(--ink-main);
+      font-weight: 900;
     }
 
     /* 倾斜绿色橡皮印章（严禁拦截点击） */
@@ -800,13 +883,17 @@
     }
 
     .modal-body {
-      padding: 14px 16px 16px;
+      padding: 14px 16px 24px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
       gap: 13px;
       flex: 1;
+    }
+
+    .modal-body > * {
+      flex-shrink: 0;
     }
 
     .verdict-banner {
@@ -1364,13 +1451,50 @@
         font-size: 26px;
       }
 
+      .savings-banner {
+        padding: 12px 16px;
+      }
+
+      .savings-main {
+        font-size: 17px;
+      }
+
+      .savings-num {
+        font-size: 24px;
+      }
+
+      .btn-copy-top {
+        min-height: 42px;
+        padding: 0 14px;
+        font-size: 13.5px;
+      }
+
       .habit-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .habit-tile {
+        min-height: 52px;
+        padding: 9px 10px;
+      }
+
+      .scroll-row-wrap::after {
+        display: none;
+      }
+
+      .scroll-row {
+        padding-right: 2px;
       }
 
       .cards-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px;
+      }
+
+      .guide-fill-card {
+        grid-column: span 2;
+        padding: 16px 18px;
       }
 
       .supp-card {
@@ -1401,23 +1525,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- ==================== 1. 顶部吸顶省钱横幅 ==================== -->
-    <div class="sticky-bar-wrap">
-      <div id="savings-banner" class="savings-banner">
-        <div class="savings-info">
-          <div class="savings-main">
-            <span>今年预计少花</span>
-            <span class="savings-num tabular-nums">¥<span id="savings-num">0</span></span>
-          </div>
-          <div id="savings-fun" class="savings-fun">👆 点亮下方常做的习惯，马上算能省多少！</div>
-        </div>
-        <button type="button" data-action="copy-all" class="btn-3d btn-copy-top">
-          📋 复制省钱单
-        </button>
-      </div>
-    </div>
-
-    <!-- ==================== 品牌头 ==================== -->
+    <!-- ==================== 1. 顶部品牌头 ==================== -->
     <header class="top-header">
       <h1 class="brand-title">
         🍽️ 补剂研究所
@@ -1426,13 +1534,28 @@
       <p class="brand-sub">先看好好吃饭和作息能不能省，再决定要不要掏钱</p>
     </header>
 
-    <!-- ==================== 2. 10秒生活体检区 ==================== -->
+    <!-- ==================== 2. 10秒生活体检区 + 省钱结果条 ==================== -->
     <section class="checkup-box" aria-label="10秒生活体检">
       <div class="checkup-head">
-        <div class="checkup-title">⚡ 10秒生活体检 <span>（勾选你平时常做的）</span></div>
-        <button type="button" data-action="reset-habits" class="btn-reset-checkup">↺ 清空重置</button>
+        <div class="checkup-title">⚡ 10秒生活体检 <span>（勾选常做的）</span></div>
+        <button type="button" data-action="reset-habits" class="btn-reset-checkup">↺ 清空</button>
       </div>
       <div id="habit-grid" class="habit-grid"></div>
+
+      <div class="savings-bar-wrap">
+        <div id="savings-banner" class="savings-banner">
+          <div class="savings-info">
+            <div class="savings-main">
+              <span>今年预计少花</span>
+              <span class="savings-num tabular-nums">¥<span id="savings-num">0</span></span>
+            </div>
+            <div id="savings-fun" class="savings-fun">👆 点亮上方常做的习惯，马上算能省多少！</div>
+          </div>
+          <button type="button" data-action="copy-all" class="btn-3d btn-copy-top">
+            📋 复制省钱单
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== 3. 搜索与双层筛选栏 ==================== -->
@@ -1444,21 +1567,26 @@
           class="search-input"
           type="text"
           autocomplete="off"
-          placeholder="搜名称或功效：如 鱼油、抗炎、失眠、vc、眼睛、肝、锌…"
+          placeholder="搜补剂或症状：鱼油、失眠、抗炎…"
           aria-label="搜索补剂或功效"
         />
         <button type="button" id="search-clear" data-action="clear-search" class="search-clear" aria-label="清空搜索">×</button>
       </div>
 
       <!-- 分类筛选胶囊 -->
-      <div id="category-tabs" class="scroll-row" role="tablist"></div>
+      <div class="scroll-row-wrap">
+        <div id="category-tabs" class="scroll-row" role="tablist"></div>
+      </div>
 
-      <!-- 难度筛选胶囊 -->
-      <div id="difficulty-chips" class="scroll-row">
-        <button type="button" data-action="filter-diff" data-diff="all" class="diff-chip active-all">全部难度</button>
-        <button type="button" data-action="filter-diff" data-diff="easy" class="diff-chip">🟢 吃饭就能省</button>
-        <button type="button" data-action="filter-diff" data-diff="medium" class="diff-chip">🟡 看习惯再买</button>
-        <button type="button" data-action="filter-diff" data-diff="hard" class="diff-chip">🔴 靠吃凑不够</button>
+      <!-- 难度与体检筛选胶囊 -->
+      <div class="scroll-row-wrap">
+        <div id="difficulty-chips" class="scroll-row">
+          <button type="button" data-action="filter-diff" data-diff="all" class="diff-chip active-all">全部难度</button>
+          <button type="button" id="chip-only-needed" data-action="toggle-needed" class="diff-chip chip-needed" style="display:none;">✨ 只看可能还缺</button>
+          <button type="button" data-action="filter-diff" data-diff="easy" class="diff-chip">🟢 吃饭/作息省</button>
+          <button type="button" data-action="filter-diff" data-diff="medium" class="diff-chip">🟡 看习惯再买</button>
+          <button type="button" data-action="filter-diff" data-diff="hard" class="diff-chip">🔴 靠吃凑不够</button>
+        </div>
       </div>
     </section>
 
@@ -1528,7 +1656,7 @@
         <div id="stage-box" class="stage-box">
           <div class="stage-head">
             <div id="stage-title" class="stage-title">🍽️ 把补剂换成日常饭桌</div>
-            <button type="button" data-action="replay-plate" class="btn-replay">🔄 重播摆盘</button>
+            <button type="button" id="btn-replay" data-action="replay-plate" class="btn-replay">🔄 重播摆盘</button>
           </div>
 
           <div class="drop-arena">
@@ -1759,7 +1887,7 @@
         // --- 助眠减压 (4 + 联动镁 = 5) ---
         {
           id: 'melatonin', name: '褪黑素', emoji: '🌙', cats: ['sleep'],
-          diff: 'easy', badge: '🟢 吃饭就能省', cost: 360, isLifestyle: true,
+          diff: 'easy', badge: '🟢 改作息就能省', cost: 360, isLifestyle: true,
           verdict: '它是调时差开关，不是安眠药',
           plate: ['☀️ 白天晒太阳15分钟', '📵 睡前1h暗光放手机', '🛏️ 固定起床时间'],
           meterPct: 28, meterText: '28% · 调暗灯光最管用',
@@ -1782,7 +1910,7 @@
         },
         {
           id: 'gaba', name: 'GABA 助眠糖', emoji: '🍬', cats: ['sleep'],
-          diff: 'easy', badge: '🟢 吃饭就能省', cost: 540, isLifestyle: true,
+          diff: 'easy', badge: '🟢 改作息就能省', cost: 540, isLifestyle: true,
           verdict: '难进大脑，网红软糖多是心理安慰',
           plate: ['🛁 睡前1h洗热水澡', '🌬️ 慢呼吸降心率', '🍅 番茄/糙米/泡菜'],
           meterPct: 20, meterText: '20% · 洗热水澡降温更管用',
@@ -1889,7 +2017,7 @@
         },
         {
           id: 'milkthistle', name: '护肝片/水飞蓟', emoji: '🛡️', cats: ['hype'],
-          diff: 'easy', badge: '🟢 吃饭就能省', cost: 780, isLifestyle: true,
+          diff: 'easy', badge: '🟢 改作息就能省', cost: 780, isLifestyle: true,
           verdict: '解酒熬夜救不了肝，戒酒早睡真护肝',
           plate: ['🍺 戒酒/不宿醉', '🌙 早睡不熬夜', '🏃 减掉肚子脂肪'],
           meterPct: 35, meterText: '35% · 管住嘴和作息最省钱',
@@ -1901,13 +2029,36 @@
       ];
 
       // =========================================================================
-      // 4. 状态与 DOM 缓存
+      // 4. 状态与 DOM 缓存（含 localStorage 持久化）
       // =========================================================================
+      const STORAGE_KEY = 'buji_research_habits_v1';
+
+      function loadSavedHabits() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set();
+          const arr = JSON.parse(raw);
+          const valid = new Set(HABITS.map(h => h.id));
+          return new Set(Array.isArray(arr) ? arr.filter(id => valid.has(id)) : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveHabits() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.habits)));
+        } catch (e) {
+          // 忽略无痕模式或受限 WebView 写入异常
+        }
+      }
+
       const state = {
-        habits: new Set(),
+        habits: loadSavedHabits(),
         prevCovered: new Set(),
         cat: 'all',
         diff: 'all',
+        onlyNeeded: false,
         query: '',
         savings: 0,
         modalId: null,
@@ -1931,6 +2082,7 @@
         searchClear: document.getElementById('search-clear'),
         categoryTabs: document.getElementById('category-tabs'),
         difficultyChips: document.getElementById('difficulty-chips'),
+        chipOnlyNeeded: document.getElementById('chip-only-needed'),
         sleepCheatCard: document.getElementById('sleep-cheat-card'),
         cardsGrid: document.getElementById('cards-grid'),
         modal: document.getElementById('detail-modal'),
@@ -1941,6 +2093,7 @@
         modalVerdict: document.getElementById('modal-verdict'),
         stageBox: document.getElementById('stage-box'),
         stageTitle: document.getElementById('stage-title'),
+        btnReplay: document.getElementById('btn-replay'),
         plateSvg: document.getElementById('plate-svg'),
         dropItems: document.getElementById('drop-items'),
         funnyBubble: document.getElementById('funny-bubble'),
@@ -2057,7 +2210,7 @@
       }
 
       function getSavingsSubtitle(amount, count) {
-        if (amount <= 0) return '👆 点亮下方常做的习惯，马上算能省多少！';
+        if (amount <= 0) return '👆 点亮上方常做的习惯，马上算能省多少！';
         const hotpots = Math.max(1, Math.round(amount / 200));
         return `🎉 已省 ${count} 款补剂，约等于省出 ${hotpots} 顿火锅！`;
       }
@@ -2066,30 +2219,42 @@
       // 6. 渲染：体检开关 / 分类Tab / 难度芯片 / 22卡片
       // =========================================================================
       function renderHabits() {
-        els.habitGrid.innerHTML = HABITS.map(h => {
-          const active = state.habits.has(h.id);
-          const cls = active
-            ? (h.sleep ? 'btn-3d btn-3d-purple habit-tile active-sleep' : 'btn-3d btn-3d-green habit-tile active')
-            : 'btn-3d habit-tile';
-          return `
-            <button type="button" class="${cls}" data-action="toggle-habit" data-id="${h.id}" aria-pressed="${active}">
+        if (!els.habitGrid.children.length) {
+          els.habitGrid.innerHTML = HABITS.map(h => `
+            <button type="button" class="btn-3d habit-tile" data-action="toggle-habit" data-id="${h.id}" aria-pressed="false">
               <span class="habit-tile-left">
                 <span class="habit-emoji">${h.emoji}</span>
                 <span class="habit-label">${h.label}</span>
               </span>
-              <span class="habit-check">${active ? '✓' : ''}</span>
+              <span class="habit-check"></span>
             </button>
-          `;
-        }).join('');
+          `).join('');
+        }
+
+        HABITS.forEach((h, idx) => {
+          const btn = els.habitGrid.children[idx];
+          if (!btn) return;
+          const active = state.habits.has(h.id);
+          btn.className = active
+            ? (h.sleep ? 'btn-3d btn-3d-purple habit-tile active-sleep' : 'btn-3d btn-3d-green habit-tile active')
+            : 'btn-3d habit-tile';
+          btn.setAttribute('aria-pressed', String(active));
+          const chk = btn.querySelector('.habit-check');
+          if (chk) chk.textContent = active ? '✓' : '';
+        });
 
         const covered = getCoveredSet();
+        if (covered.size === 0 && state.onlyNeeded) {
+          state.onlyNeeded = false;
+        }
         let total = 0;
         SUPPLEMENTS.forEach(s => { if (covered.has(s.id)) total += s.cost; });
         animateSavings(total);
         els.savingsFun.textContent = getSavingsSubtitle(total, covered.size);
       }
 
-      function matchesSearchAndDiff(item) {
+      function matchesSearchAndDiff(item, covered) {
+        if (state.onlyNeeded && covered && covered.has(item.id)) return false;
         if (state.diff !== 'all' && item.diff !== state.diff) return false;
         if (state.query) {
           const q = state.query.toLowerCase();
@@ -2103,8 +2268,9 @@
       }
 
       function renderCategoryTabs() {
+        const covered = getCoveredSet();
         els.categoryTabs.innerHTML = CATEGORIES.map(c => {
-          const count = SUPPLEMENTS.filter(s => (c.id === 'all' || s.cats.includes(c.id)) && matchesSearchAndDiff(s)).length;
+          const count = SUPPLEMENTS.filter(s => (c.id === 'all' || s.cats.includes(c.id)) && matchesSearchAndDiff(s, covered)).length;
           const isActive = state.cat === c.id;
           let cls = 'btn-3d cat-tab';
           if (isActive) {
@@ -2121,6 +2287,18 @@
       }
 
       function renderDiffChips() {
+        const covered = getCoveredSet();
+        if (els.chipOnlyNeeded) {
+          if (covered.size > 0) {
+            const remain = SUPPLEMENTS.length - covered.size;
+            els.chipOnlyNeeded.style.display = 'inline-flex';
+            els.chipOnlyNeeded.textContent = `✨ 只看可能还缺 (${remain})`;
+            els.chipOnlyNeeded.className = 'diff-chip chip-needed' + (state.onlyNeeded ? ' active-needed' : '');
+            els.chipOnlyNeeded.setAttribute('aria-pressed', String(state.onlyNeeded));
+          } else {
+            els.chipOnlyNeeded.style.display = 'none';
+          }
+        }
         els.difficultyChips.querySelectorAll('[data-action="filter-diff"]').forEach(btn => {
           const d = btn.getAttribute('data-diff');
           btn.className = 'diff-chip' + (d === state.diff ? ` active-${d}` : '');
@@ -2131,7 +2309,7 @@
         const covered = getCoveredSet();
         const list = SUPPLEMENTS.filter(s => {
           if (state.cat !== 'all' && !s.cats.includes(state.cat)) return false;
-          return matchesSearchAndDiff(s);
+          return matchesSearchAndDiff(s, covered);
         });
 
         if (list.length === 0) {
@@ -2147,6 +2325,8 @@
           state.prevCovered = new Set(covered);
           return;
         }
+
+        const showGuideFill = state.cat === 'all' && state.diff === 'all' && !state.query && !state.onlyNeeded;
 
         els.cardsGrid.innerHTML = list.map(s => {
           const isCovered = covered.has(s.id);
@@ -2172,11 +2352,20 @@
               </div>
               <div class="card-foot">
                 <span>${s.isLifestyle ? '看作息平替' : '看餐盘平替'}</span>
-                <span>点开 →</span>
+                ${s.miniLab ? '<span class="card-foot-lab">含自测 →</span>' : '<span>点开 →</span>'}
               </div>
             </button>
           `;
-        }).join('');
+        }).join('') + (showGuideFill ? `
+          <aside class="guide-fill-card" aria-label="补剂通用防坑3铁律">
+            <div class="guide-fill-title">🧭 没查到想看的补剂？记住通用防坑 3 铁律</div>
+            <ul class="guide-fill-list">
+              <li><strong>1. 先翻背面成分表：</strong>别被正面大字（如“1000mg”）忽悠，核心看有效成分实标量与形态。</li>
+              <li><strong>2. 先算饭桌与作息：</strong>三餐和睡眠做不到的，再花钱买高纯基础款，别为网红复配交智商税。</li>
+              <li><strong>3. 特殊人群不盲跟：</strong>孕期、慢病或正在服处方药（如抗凝/降脂药），加补剂前务必问医生。</li>
+            </ul>
+          </aside>
+        ` : '');
 
         state.prevCovered = new Set(covered);
       }
@@ -2355,6 +2544,9 @@
         els.stageBox.classList.toggle('lifestyle', Boolean(item.isLifestyle));
         els.plateSvg.style.display = item.isLifestyle ? 'none' : 'block';
         els.stageTitle.textContent = item.isLifestyle ? '🌙 把补剂换成免费作息' : '🍽️ 把补剂换成日常饭桌';
+        if (els.btnReplay) {
+          els.btnReplay.textContent = item.isLifestyle ? '🔄 重播动画' : '🔄 重播摆盘';
+        }
         els.meterLabel.textContent = item.isLifestyle ? '🌙 改作息替代难度' : '😋 日常吃饭替代难度';
 
         if (item.bubble) {
@@ -2443,15 +2635,23 @@
             const id = target.getAttribute('data-id');
             if (state.habits.has(id)) state.habits.delete(id);
             else state.habits.add(id);
+            saveHabits();
             renderHabits();
-            renderCards(true);
+            refreshFiltersAndCards(true);
             break;
           }
           case 'reset-habits': {
             state.habits.clear();
+            state.onlyNeeded = false;
+            saveHabits();
             renderHabits();
-            renderCards(false);
+            refreshFiltersAndCards(false);
             showToast('↺ 已清空生活体检');
+            break;
+          }
+          case 'toggle-needed': {
+            state.onlyNeeded = !state.onlyNeeded;
+            refreshFiltersAndCards(false);
             break;
           }
           case 'clear-search': {
@@ -2476,6 +2676,7 @@
             state.query = '';
             state.cat = 'all';
             state.diff = 'all';
+            state.onlyNeeded = false;
             els.searchInput.value = '';
             els.searchClear.classList.remove('show');
             refreshFiltersAndCards(false);
@@ -2508,6 +2709,11 @@
           case 'toggle-science': {
             const isOpen = els.scienceAccordion.classList.toggle('open');
             els.scienceTrigger.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
+              requestAnimationFrame(() => {
+                els.modalBody.scrollTo({ top: els.modalBody.scrollHeight, behavior: 'smooth' });
+              });
+            }
             break;
           }
           case 'copy-single': {
